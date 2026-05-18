@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { 
-  Shield, Users, Server, Database, Activity, Terminal, 
-  Play, CheckCircle2, LayoutGrid, Code, FileText, Settings, 
-  Network, ShieldAlert, Cpu, Layers
+  Users, Server, Database, Activity, Play, CheckCircle2, 
+  Code, FileText, Network, ShieldAlert, Cpu, Layers, 
+  Search, Sliders, FileSpreadsheet, Send, HelpCircle, FileCheck
 } from 'lucide-react';
 
 export default function App() {
   const [activeService, setActiveService] = useState('orgs');
   
-  // Enterprise State Management (Shared across Provisioner and Telemetry)
+  // Shared Infrastructure State Management
   const [liveInstances, setLiveInstances] = useState([
     { id: "ib-node-771", desk: "ZAR-Equities-Desk", asset: "Naspers Spot", limit: "R 10,000,000", status: "Active" },
     { id: "ib-node-842", desk: "ZAR-Equities-Desk", asset: "Capitec Bond", limit: "R 5,000,000", status: "Active" }
@@ -17,7 +17,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#090d16] text-[#b2bfd2] font-mono flex">
       {/* GLOBAL SOVEREIGN FINANCIAL CLOUD NAVIGATION */}
-      <aside className="w-64 bg-[#101524] border-r border-[#202c46] flex flex-col justify-between select-none">
+      <aside className="w-68 bg-[#101524] border-r border-[#202c46] flex flex-col justify-between select-none">
         <div>
           <div className="p-4 border-b border-[#202c46] flex items-center space-x-3 text-cyan-400 bg-[#0c101c]">
             <Cpu size={22} className="animate-pulse" />
@@ -35,7 +35,25 @@ export default function App() {
             </button>
           </nav>
 
-          <div className="p-3 text-[10px] text-gray-500 uppercase tracking-wider font-sans">Core Services</div>
+          <div className="p-3 text-[10px] text-gray-500 uppercase tracking-wider font-sans">Research & Discovery</div>
+          <nav className="px-2 space-y-1">
+            <button 
+              onClick={() => setActiveService('sens')}
+              className={`w-full flex items-center space-x-3 px-3 py-2 text-xs rounded transition-all ${activeService === 'sens' ? 'bg-[#1c2742] text-white border-l-2 border-cyan-400' : 'hover:bg-[#141b2d] text-gray-400'}`}
+            >
+              <Search size={15} />
+              <span>FinSENS Ingestion Hub</span>
+            </button>
+            <button 
+              onClick={() => setActiveService('research')}
+              className={`w-full flex items-center space-x-3 px-3 py-2 text-xs rounded transition-all ${activeService === 'research' ? 'bg-[#1c2742] text-white border-l-2 border-cyan-400' : 'hover:bg-[#141b2d] text-gray-400'}`}
+            >
+              <FileSpreadsheet size={15} />
+              <span>FinResearch Workspace</span>
+            </button>
+          </nav>
+
+          <div className="p-3 text-[10px] text-gray-500 uppercase tracking-wider font-sans">Analytics & Execution</div>
           <nav className="px-2 space-y-1">
             <button 
               onClick={() => setActiveService('dataengine')}
@@ -43,6 +61,13 @@ export default function App() {
             >
               <Database size={15} />
               <span>FinCore DataEngine</span>
+            </button>
+            <button 
+              onClick={() => setActiveService('algostudio')}
+              className={`w-full flex items-center space-x-3 px-3 py-2 text-xs rounded transition-all ${activeService === 'algostudio' ? 'bg-[#1c2742] text-white border-l-2 border-cyan-400' : 'hover:bg-[#141b2d] text-gray-400'}`}
+            >
+              <Sliders size={15} />
+              <span>FinAlgo Studio</span>
             </button>
             <button 
               onClick={() => setActiveService('provisioner')}
@@ -53,7 +78,7 @@ export default function App() {
             </button>
           </nav>
 
-          <div className="p-3 text-[10px] text-gray-500 uppercase tracking-wider font-sans">Observability</div>
+          <div className="p-3 text-[10px] text-gray-500 uppercase tracking-wider font-sans">Observability & Compliance</div>
           <nav className="px-2 space-y-1">
             <button 
               onClick={() => setActiveService('telemetry')}
@@ -78,7 +103,10 @@ export default function App() {
             <span className="text-gray-400">Current Cloud Service:</span>
             <span className="bg-[#1c2742] text-cyan-400 px-2.5 py-0.5 rounded font-bold uppercase tracking-wider text-[10px] border border-[#2d3d66]">
               {activeService === 'orgs' && 'FinOrg // IAM'}
+              {activeService === 'sens' && 'FinSENS // Scraper'}
+              {activeService === 'research' && 'FinResearch // Workspace'}
               {activeService === 'dataengine' && 'FinCore // DataEngine'}
+              {activeService === 'algostudio' && 'FinAlgo // Studio'}
               {activeService === 'provisioner' && 'FinCompute // Provisioner'}
               {activeService === 'telemetry' && 'FinTelemetry // Monitor'}
             </span>
@@ -89,7 +117,10 @@ export default function App() {
         {/* COMPONENT ROUTER */}
         <div className="p-6 overflow-y-auto flex-1 bg-[#090d16]">
           {activeService === 'orgs' && <ServiceFinOrg />}
+          {activeService === 'sens' && <ServiceFinSENS />}
+          {activeService === 'research' && <ServiceFinResearch />}
           {activeService === 'dataengine' && <ServiceDataEngine />}
+          {activeService === 'algostudio' && <ServiceFinAlgoStudio />}
           {activeService === 'telemetry' && <ServiceTelemetry liveInstances={liveInstances} />}
           {activeService === 'provisioner' && (
             <ServiceProvisioner 
@@ -147,7 +178,119 @@ function ServiceFinOrg() {
 }
 
 /* =========================================================================
-   SERVICE 2: FINCORE DATAENGINE (INGESTION & CLEANING ARRAYS)
+   SERVICE 2: FINSENS INGESTION HUB (NEWS SCRAIPING & NLP PARSING)
+   ========================================================================= */
+function ServiceFinSENS() {
+  const feeds = [
+    { time: "14:22:10", company: "MTN Group Ltd", code: "MTN", event: "Reviewed Interim Financial Results", impact: "High", sentiment: "Bullish" },
+    { time: "13:05:44", company: "Sasol Limited", code: "SOL", event: "Production and Sales Metrics Update", impact: "Medium", sentiment: "Neutral" },
+    { time: "11:12:01", company: "Sibanye Stillwater", code: "SSW", event: "Section 189 Restructuring Capital Review", impact: "High", sentiment: "Bearish" }
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-base font-bold text-white flex items-center gap-2">
+          <Search size={18} className="text-amber-400" /> FinSENS Market Feed Scraper
+        </h2>
+        <p className="text-xs text-gray-400">Continuous raw text ingest pulling data feeds directly from regional matching systems. Implements real-time structural analysis metrics.</p>
+      </div>
+
+      <div className="bg-[#101524] border border-[#202c46] rounded overflow-hidden">
+        <div className="p-3 bg-[#171f33] border-b border-[#202c46] flex justify-between items-center text-xs font-bold text-white">
+          <span>Live Ingestion Log Matrix</span>
+          <span className="text-[10px] text-emerald-400 font-normal flex items-center gap-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" /> Connection Stable
+          </span>
+        </div>
+        <div className="divide-y divide-[#202c46]">
+          {feeds.map((f, i) => (
+            <div key={i} className="p-4 hover:bg-[#141b2d] grid grid-cols-1 md:grid-cols-4 gap-2 text-xs font-mono">
+              <div className="flex items-center space-x-3">
+                <span className="text-gray-500">[{f.time}]</span>
+                <span className="text-cyan-400 font-bold bg-[#142238] px-1.5 py-0.5 rounded text-[11px]">{f.code}</span>
+              </div>
+              <div className="md:col-span-2 space-y-0.5">
+                <div className="text-white font-medium">{f.company}</div>
+                <div className="text-gray-400 text-[11px]">{f.event}</div>
+              </div>
+              <div className="flex items-center justify-end space-x-4">
+                <span className={`text-[10px] px-2 py-0.5 rounded border ${
+                  f.sentiment === 'Bullish' ? 'text-emerald-400 bg-emerald-950/40 border-emerald-900' :
+                  f.sentiment === 'Bearish' ? 'text-rose-400 bg-rose-950/40 border-rose-900' : 'text-gray-400 bg-gray-900 border-gray-700'
+                }`}>{f.sentiment}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================================
+   SERVICE 3: FINRESEARCH WORKSPACE (RESEARCH METHOD ENGINE & DOCUMENTATION)
+   ========================================================================= */
+function ServiceFinResearch() {
+  const [docContent, setDocContent] = useState(
+`# RESEARCH THESIS: ZAR METALS OVERWEIGHT POSITIONING
+## Author: Structural Analyst Sub-Unit
+## Risk Matrix Index Evaluation
+
+1. MACRO UNDERPINNINGS
+The central bank's stance regarding liquidity injection cycles implies structural stabilization over mid-tier mineral assets. 
+
+2. CASH FLOW COEFFICIENTS
+Evaluating forward discounted yields suggests intrinsic variance divergence approaching the 14% bounds. Recommend deployment across infrastructure node blocks via custom parameters.`
+  );
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-base font-bold text-white flex items-center gap-2">
+          <FileSpreadsheet size={18} className="text-blue-400" /> FinResearch Sovereign Asset Workspace
+        </h2>
+        <p className="text-xs text-gray-400">Integrated structural notation canvas. Links quantitative findings directly to downstream provisioning infrastructure variables.</p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 bg-[#101524] border border-[#202c46] rounded flex flex-col">
+          <div className="bg-[#151c30] px-4 py-2 flex justify-between items-center border-b border-[#202c46] text-xs">
+            <span className="text-gray-300 font-bold flex items-center gap-2"><FileText size={13} className="text-blue-400" /> evaluation_manifest_thesis.md</span>
+            <span className="text-[10px] text-emerald-400 flex items-center gap-1"><FileCheck size={12} /> Auto-Saved to Registry</span>
+          </div>
+          <textarea
+            value={docContent}
+            onChange={(e) => setDocContent(e.target.value)}
+            className="w-full h-96 bg-[#090d16] p-4 text-xs text-gray-300 font-sans focus:outline-none resize-none leading-relaxed border-none"
+          />
+        </div>
+
+        <div className="space-y-4">
+          <div className="bg-[#101524] border border-[#202c46] p-4 rounded space-y-3">
+            <h3 className="text-xs font-bold text-white uppercase flex items-center gap-1.5">Asset Reference Triggers</h3>
+            <div className="space-y-2">
+              {["JSE:ANG (AngloGold)", "SARB.INTR (Repo Rate Node)", "COMEX.GC (Gold Futures)"].map((ticker, idx) => (
+                <div key={idx} className="flex justify-between items-center bg-[#090d16] p-2.5 rounded border border-[#202c46] text-xs font-mono">
+                  <span className="text-cyan-400 font-bold">{ticker}</span>
+                  <span className="text-emerald-400 font-medium">Linked State</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-[#1a1710] border border-[#44351b] p-4 rounded text-xs space-y-2">
+            <h4 className="font-bold text-amber-500 flex items-center gap-1"><ShieldAlert size={14} /> Audit Notice</h4>
+            <p className="text-amber-200/70 text-[11px] leading-relaxed">Saving parameters here generates a cryptographic state hash. This hash must be provided to the Pipeline Provisioner before any capital routing can occur.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================================
+   SERVICE 4: FINCORE DATAENGINE (INGESTION & CLEANING ARRAYS)
    ========================================================================= */
 function ServiceDataEngine() {
   return (
@@ -228,7 +371,61 @@ function ServiceDataEngine() {
 }
 
 /* =========================================================================
-   SERVICE 3: FINCOMPUTE PROVISIONER (TERRAFORM DRIVEN PROVISIONER)
+   SERVICE 5: FINALGO STUDIO (ALGORITHM DESIGN & ENVIRONMENT CODE EDITOR)
+   ========================================================================= */
+function ServiceFinAlgoStudio() {
+  const [codeString, setCodeString] = useState(
+`// Quantum Execution Block Framework
+export async function evaluateOrderVector(marketFrame) {
+  const targetSpread = marketFrame.askPrice - marketFrame.bidPrice;
+  const standardLimitBounds = 0.05 * marketFrame.movingAverage;
+
+  if (targetSpread > standardLimitBounds) {
+    return {
+      action: "EXECUTE_CALL_ORDER",
+      targetRoutingNode: "JSE_BLOCK_ROUTER",
+      executionVolume: 25000
+    };
+  }
+  return { action: "HOLD_ORDER_STATE" };
+}`
+  );
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-base font-bold text-white flex items-center gap-2">
+          <Sliders size={18} className="text-fuchsia-400" /> FinAlgo Production Compiler Workspace
+        </h2>
+        <p className="text-xs text-gray-400">Sandboxed compilation script environment for structuring logic configurations. Outputs execution-safe parameters.</p>
+      </div>
+
+      <div className="bg-[#101524] border border-[#202c46] rounded overflow-hidden">
+        <div className="bg-[#151c30] px-4 py-2 flex justify-between items-center border-b border-[#202c46] text-xs">
+          <span className="font-bold text-gray-300 flex items-center gap-2"><Code size={13} className="text-fuchsia-400" /> matrix_model_strategy.js</span>
+          <span className="text-[10px] text-gray-500 font-mono">Sandbox Environment Platform</span>
+        </div>
+        <textarea
+          value={codeString}
+          onChange={(e) => setCodeString(e.target.value)}
+          className="w-full h-64 bg-[#090d16] p-4 text-xs text-fuchsia-300 font-mono focus:outline-none resize-none leading-relaxed"
+        />
+        <div className="p-3 bg-[#0d1220] border-t border-[#202c46] flex justify-between items-center">
+          <div className="text-[10px] text-gray-500">Interpreter Engine Status: <span className="text-emerald-400 font-bold">Idle / Safe</span></div>
+          <button 
+            onClick={() => alert("LOGIC MATRIX ANALYSIS COMPLETED:\nNo syntax structural validation faults discovered. Binary manifest packed successfully.")}
+            className="bg-fuchsia-700 hover:bg-fuchsia-600 text-white font-bold py-1 px-3 rounded text-[10px] font-sans border-none cursor-pointer transition-all"
+          >
+            Run Validation Script Checks
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================================
+   SERVICE 6: FINCOMPUTE PROVISIONER (TERRAFORM DRIVEN PROVISIONER)
    ========================================================================= */
 function ServiceProvisioner({ onNewDeploy }) {
   const [assetName, setAssetName] = useState('');
@@ -363,7 +560,7 @@ function ServiceProvisioner({ onNewDeploy }) {
 
           <button 
             type="submit"
-            className="w-full bg-cyan-600 hover:bg-cyan-500 text-black font-bold py-2.5 px-4 rounded text-xs transition-all flex items-center justify-center space-x-2 cursor-pointer border-none"
+            className="w-full bg-cyan-600 hover:bg-cyan-500 text-black font-bold py-2.5 px-4 rounded text-xs transition-all flex items-center justify-center space-x-2 cursor-pointer border-none font-mono"
           >
             <Play size={13} fill="currentColor" />
             <span>PROVISION INFRASTRUCTURE LIVE</span>
@@ -375,7 +572,7 @@ function ServiceProvisioner({ onNewDeploy }) {
 }
 
 /* =========================================================================
-   SERVICE 4: FINTELEMETRY PLANE (DATADOG MONITOR CORE)
+   SERVICE 7: FINTELEMETRY PLANE (DATADOG MONITOR CORE)
    ========================================================================= */
 function ServiceTelemetry({ liveInstances }) {
   return (
