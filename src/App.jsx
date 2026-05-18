@@ -1,90 +1,80 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Terminal, 
-  Activity, 
-  FileCode, 
-  History, 
-  BarChart2, 
-  Play, 
-  ShieldAlert, 
-  Layers, 
-  Database, 
-  Search, 
-  Cpu, 
-  Globe 
+  Terminal, Activity, FileCode, History, BarChart2, 
+  Play, ShieldAlert, Layers, Database, Cpu, 
+  CheckCircle, Sliders, AlertTriangle, GitPullRequest
 } from 'lucide-react';
 
-export default function App() {
+export default function EnterpriseAPLMPlatform() {
   const [currentPage, setCurrentPage] = useState('dashboard');
-  const [activeTradedPipelines, setActiveTradedPipelines] = useState(3);
+  const [activePipelines, setActivePipelines] = useState([
+    { id: "inv-inst-01", name: "Naspers Alpha Pipeline", status: "Running", jira: "FIN-RISK-402", allocation: "R 500,000", health: "Optimal" },
+    { id: "inv-inst-02", name: "ZAR/USD Mean Reversion", status: "Running", jira: "FIN-FX-109", allocation: "R 250,000", health: "Warning" }
+  ]);
   
   return (
-    <div className="min-h-screen bg-[#0d1117] text-[#c9d1d9] font-mono flex">
-      {/* SIDEBAR NAVIGATION */}
-      <aside className="w-64 bg-[#161b22] border-r border-[#30363d] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#0a0e14] text-[#b4becc] font-mono flex">
+      {/* SIDEBAR */}
+      <aside className="w-64 bg-[#111622] border-r border-[#263147] flex flex-col justify-between">
         <div>
-          <div className="p-4 border-b border-[#30363d] flex items-center space-x-3 text-emerald-400">
-            <Cpu size={24} />
-            <span className="font-bold tracking-wider text-sm">QUANT_OS v1.0</span>
+          <div className="p-4 border-b border-[#263147] flex items-center space-x-3 text-cyan-400">
+            <Cpu size={22} className="animate-pulse" />
+            <span className="font-bold tracking-widest text-xs">QUANT_APLM v2.0</span>
           </div>
           <nav className="p-4 space-y-1">
             <button 
               onClick={() => setCurrentPage('dashboard')}
-              className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded text-sm transition-colors ${currentPage === 'dashboard' ? 'bg-[#21262d] text-white border-l-2 border-emerald-500' : 'hover:bg-[#21262d] text-gray-400'}`}
+              className={`w-full flex items-center space-x-3 px-3 py-2 text-xs rounded transition-all ${currentPage === 'dashboard' ? 'bg-[#1b2438] text-white border-l-2 border-cyan-400' : 'hover:bg-[#161f30] text-gray-400'}`}
             >
-              <Activity size={18} />
-              <span>Metrics Cluster</span>
+              <Activity size={16} />
+              <span>Telemetry Cluster</span>
+            </button>
+            <button 
+              onClick={() => setCurrentPage('cleaning')}
+              className={`w-full flex items-center space-x-3 px-3 py-2 text-xs rounded transition-all ${currentPage === 'cleaning' ? 'bg-[#1b2438] text-white border-l-2 border-cyan-400' : 'hover:bg-[#161f30] text-gray-400'}`}
+            >
+              <Sliders size={16} />
+              <span>Data Cleaning & ABI</span>
             </button>
             <button 
               onClick={() => setCurrentPage('deploy')}
-              className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded text-sm transition-colors ${currentPage === 'deploy' ? 'bg-[#21262d] text-white border-l-2 border-emerald-500' : 'hover:bg-[#21262d] text-gray-400'}`}
+              className={`w-full flex items-center space-x-3 px-3 py-2 text-xs rounded transition-all ${currentPage === 'deploy' ? 'bg-[#1b2438] text-white border-l-2 border-cyan-400' : 'hover:bg-[#161f30] text-gray-400'}`}
             >
-              <FileCode size={18} />
-              <span>Strategy IDE</span>
-            </button>
-            <button 
-              onClick={() => setCurrentPage('analytics')}
-              className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded text-sm transition-colors ${currentPage === 'analytics' ? 'bg-[#21262d] text-white border-l-2 border-emerald-500' : 'hover:bg-[#21262d] text-gray-400'}`}
-            >
-              <BarChart2 size={18} />
-              <span>Pipeline Telemetry</span>
+              <FileCode size={16} />
+              <span>Provision Instance</span>
             </button>
             <button 
               onClick={() => setCurrentPage('audit')}
-              className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded text-sm transition-colors ${currentPage === 'audit' ? 'bg-[#21262d] text-white border-l-2 border-emerald-500' : 'hover:bg-[#21262d] text-gray-400'}`}
+              className={`w-full flex items-center space-x-3 px-3 py-2 text-xs rounded transition-all ${currentPage === 'audit' ? 'bg-[#1b2438] text-white border-l-2 border-cyan-400' : 'hover:bg-[#161f30] text-gray-400'}`}
             >
-              <History size={18} />
+              <History size={16} />
               <span>Immutable Ledger</span>
             </button>
           </nav>
         </div>
-        
-        <div className="p-4 border-t border-[#30363d] bg-[#0d1117] text-xs space-y-1 text-gray-500">
-          <div>Environment: <span className="text-amber-500 font-semibold">Production-ZA</span></div>
-          <div>API Status: <span className="text-emerald-500">Connected</span></div>
+        <div className="p-4 bg-[#0a0e14] border-t border-[#263147] text-[10px] text-gray-500 space-y-1">
+          <div>Node Zone: <span className="text-cyan-400 font-bold">af-south-1a</span></div>
+          <div>Secured Token: <span className="text-emerald-500">Active Session</span></div>
         </div>
       </aside>
 
-      {/* MAIN CONTENT WORKSPACE */}
-      <main className="flex-1 flex flex-col min-w-0 bg-[#0d1117]">
-        {/* TOP STATUS BAR */}
-        <header className="h-14 bg-[#161b22] border-b border-[#30363d] flex items-center justify-between px-6">
+      {/* CORE FRAMEWORK */}
+      <main className="flex-1 flex flex-col min-w-0">
+        <header className="h-12 bg-[#111622] border-b border-[#263147] flex items-center justify-between px-6 text-xs">
           <div className="flex items-center space-x-4">
-            <span className="text-xs uppercase bg-[#21262d] px-2 py-1 rounded text-gray-400 border border-[#30363d]">AWS-Region: af-south-1</span>
-            <span className="text-xs text-gray-400">Active Node Executions: <span className="text-emerald-400">{activeTradedPipelines}</span></span>
+            <span className="bg-amber-950 text-amber-400 px-2 py-0.5 rounded text-[10px] border border-amber-800">ROLE: Enterprise Quant Operator</span>
           </div>
-          <div className="flex items-center space-x-2 text-xs text-gray-400">
-            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-            <span>Telemetry polling dynamic (1s refresh)</span>
+          <div className="flex items-center space-x-2 text-gray-500">
+            <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-ping" />
+            <span>Node Cluster Synchronized</span>
           </div>
         </header>
 
-        {/* DYNAMIC PAGE INJECTION */}
         <div className="p-6 overflow-y-auto flex-1">
-          {currentPage === 'dashboard' && <MetricsDashboardPage />}
-          {currentPage === 'deploy' && <StrategyIDEDeployPage onDeploy={() => setActiveTradedPipelines(prev => prev + 1)} />}
-          {currentPage === 'analytics' && <PipelineTelemetryPage />}
-          {currentPage === 'audit' && <ImmutableLedgerPage />}
+          {currentPage === 'dashboard' && <TelemetryClusterView pipelines={activePipelines} />}
+          {currentPage === 'cleaning' && <DataCleaningView />}
+          {currentPage === 'deploy' && <ProvisionInstanceView onDeploy={(newPipeline) => setActivePipelines([...activePipelines, newPipeline])} />}
+          {currentPage === 'audit' && <ImmutableLedgerView />}
         </div>
       </main>
     </div>
@@ -92,58 +82,101 @@ export default function App() {
 }
 
 /* ==========================================
-   PAGE 1: METRICS DASHBOARD (GRAFANA STYLE)
+   SUB-PAGE A: TELEMETRY CLUSTER (DATADOG VIEW)
    ========================================== */
-function MetricsDashboardPage() {
+function TelemetryClusterView({ pipelines }) {
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-xl font-bold text-white">Metrics Cluster Control</h1>
-          <p className="text-xs text-gray-400">Real-time resource utilization and alpha extraction parameters.</p>
-        </div>
+      <div>
+        <h2 className="text-base font-bold text-white">Active Asset Pipeline Cluster</h2>
+        <p className="text-xs text-gray-400">Real-time status of running algorithmic investment instances.</p>
       </div>
 
-      {/* GRAFANA STYLE COUNTERS */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        {[
-          { label: 'TOTAL CAPITAL UNDER MANAGEMENT', value: 'R 1,482,900.52', change: '+4.2%', color: 'text-emerald-400' },
-          { label: 'API THROUGHPUT LATENCY', value: '14.2ms', change: 'Optimal', color: 'text-cyan-400' },
-          { label: 'SHARPE RATIO (30D ENGINE)', value: '2.84', change: 'Stable', color: 'text-purple-400' },
-          { label: 'ALGORITHMIC DRAWDOWN MAX', value: '-1.12%', change: 'Safe Threshold', color: 'text-rose-400' }
-        ].map((stat, idx) => (
-          <div key={idx} className="bg-[#161b22] border border-[#30363d] p-4 rounded relative overflow-hidden">
-            <div className="text-[10px] text-gray-400 uppercase tracking-wider">{stat.label}</div>
-            <div className={`text-xl font-bold mt-2 ${stat.color}`}>{stat.value}</div>
-            <div className="text-[10px] text-gray-500 mt-1">Status Check: {stat.change}</div>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        {pipelines.map((p, i) => (
+          <div key={i} className="bg-[#111622] border border-[#263147] p-4 rounded space-y-3 relative">
+            <div className="flex justify-between items-start">
+              <div>
+                <span className="text-[10px] font-mono text-cyan-400 block">{p.id}</span>
+                <h3 className="text-sm font-bold text-white">{p.name}</h3>
+              </div>
+              <span className={`text-[9px] font-bold px-2 py-0.5 rounded border ${p.health === 'Optimal' ? 'bg-emerald-950 text-emerald-400 border-emerald-800' : 'bg-amber-950 text-amber-400 border-amber-800'}`}>
+                {p.health}
+              </span>
+            </div>
+            <div className="bg-[#0a0e14] p-2 rounded border border-[#232d3f] text-[11px] space-y-1">
+              <div className="flex justify-between"><span className="text-gray-500">Jira Ticket:</span> <span className="text-gray-300 font-bold">{p.jira}</span></div>
+              <div className="flex justify-between"><span className="text-gray-500">Committed Load:</span> <span className="text-gray-300">{p.allocation}</span></div>
+              <div className="flex justify-between"><span className="text-gray-500">Status Vector:</span> <span className="text-emerald-400">{p.status}</span></div>
+            </div>
+            <div className="h-10 bg-[#0a0e14] rounded border border-[#232d3f] overflow-hidden flex items-end p-1">
+              {/* Micro graph simulation */}
+              {Array.from({ length: 24 }).map((_, idx) => (
+                <div key={idx} className="flex-1 bg-cyan-950 border-t border-cyan-400 mx-[0.5px]" style={{ height: `${Math.floor(Math.random() * 80) + 20}%` }} />
+              ))}
+            </div>
           </div>
         ))}
       </div>
+    </div>
+  );
+}
 
-      {/* SIMULATED CHARTS GRID */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        {/* Cluster Grid 1 */}
-        <div className="bg-[#161b22] border border-[#30363d] p-4 rounded lg:col-span-2">
-          <div className="flex justify-between items-center mb-4">
-            <span className="text-xs font-bold text-gray-300 flex items-center gap-2"><Layers size={14} className="text-emerald-400" /> Pipeline Return Correlator (Real-Time Flux)</span>
-            <span className="text-[10px] text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">LIVESTREAM</span>
+/* ==========================================
+   SUB-PAGE B: DATA CLEANING & ABI LAYERING
+   ========================================== */
+function DataCleaningView() {
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-base font-bold text-white">Data Ingestion, Normalization & Cleaning Engine</h2>
+        <p className="text-xs text-gray-400">Extract unstructured raw feeds into safe datasets prior to provisioning execution pipelines.</p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="bg-[#111622] border border-[#263147] p-4 rounded space-y-4 lg:col-span-1">
+          <h3 className="text-xs font-bold text-gray-200 uppercase tracking-wider flex items-center gap-2"><Database size={14} className="text-cyan-400" /> Ingestion Layer Config</h3>
+          <div>
+            <label className="block text-[10px] text-gray-400 mb-1">Active Raw Ingestion Source</label>
+            <select className="w-full bg-[#0a0e14] border border-[#263147] rounded p-2 text-xs text-gray-300 focus:outline-none">
+              <option>JSE SENS Feed (Real-time Unstructured Strings)</option>
+              <option>Reuters Financial Framework API</option>
+              <option>StatSA Consumer Inflation Index Matrices</option>
+            </select>
           </div>
-          <div className="h-48 bg-[#0d1117] rounded border border-[#30363d] flex items-end p-2 space-x-1">
-            {/* Fake Chart Waveform */}
-            {[40, 45, 30, 55, 70, 65, 60, 80, 95, 85, 75, 90, 110, 105, 120, 135, 125, 140, 155, 170, 160, 180, 210].map((val, i) => (
-              <div key={i} className="flex-1 bg-gradient-to-t from-emerald-950 to-emerald-500 rounded-t" style={{ height: `${(val/210)*100}%` }} />
+          <div className="space-y-2">
+            <label className="block text-[10px] text-gray-400">Enabled Data Sanitizers (ABI Pipeline)</label>
+            {[
+              { id: "c1", label: "Z-Score Outlier Elimination Engine", checked: true },
+              { id: "c2", label: "Forward-Fill Null Value Extrapolator", checked: true },
+              { id: "c3", label: "NLP Text Sentiment Weight Normalizer", checked: false }
+            ].map((c, i) => (
+              <label key={i} className="flex items-center space-x-3 text-xs text-gray-300 bg-[#0a0e14] p-2 rounded border border-[#232d3f] cursor-pointer">
+                <input type="checkbox" defaultChecked={c.checked} className="accent-cyan-500" />
+                <span>{c.label}</span>
+              </label>
             ))}
           </div>
+          <button className="w-full bg-[#1b2438] hover:bg-[#222e47] text-cyan-400 border border-cyan-800 font-bold py-2 px-4 rounded text-xs transition-colors">
+            Run Dry-Run Vector Verification
+          </button>
         </div>
 
-        {/* Order Execution Queues */}
-        <div className="bg-[#161b22] border border-[#30363d] p-4 rounded">
-          <span className="text-xs font-bold text-gray-300 block mb-3 flex items-center gap-2"><Terminal size={14} className="text-amber-400" /> API Stream Logs (stdout)</span>
-          <div className="h-48 bg-[#0d1117] p-3 rounded border border-[#30363d] font-mono text-[11px] text-gray-400 space-y-2 overflow-y-hidden">
-            <div className="text-emerald-500">[OK] 15:04:12 API.POST /v1/order - Execute BUY hash_x8812</div>
-            <div className="text-cyan-500">[INFO] 15:04:31 Websocket Heartbeat acknowledged from JSE Gateway</div>
-            <div className="text-amber-500">[WARN] 15:05:01 Slippage anomaly threshold approaching 0.04%</div>
-            <div className="text-emerald-500">[OK] 15:05:55 Pipeline Engine Node [ZAR-ALSI-ARB] balance update synchronized</div>
+        <div className="bg-[#111622] border border-[#263147] p-4 rounded lg:col-span-2 flex flex-col justify-between">
+          <div>
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-xs font-bold text-gray-200 flex items-center gap-2"><Layers size={14} className="text-emerald-400" /> Sanitized Model Preview Output</h3>
+              <span className="text-[10px] text-gray-500">Output Hash: 0x992fa...11ee</span>
+            </div>
+            <div className="h-44 bg-[#0a0e14] rounded border border-[#263147] p-2 font-mono text-[10px] text-emerald-400 overflow-y-auto space-y-1">
+              <div>[CLEANER_SYS] 16:50:01 Ingesting string payload from stream target 'JSE:SENS'...</div>
+              <div>[CLEANER_SYS] 16:50:01 FOUND: 1 NaN instance in Volume Array. Applied Forward-Fill correction.</div>
+              <div>[ABI_MODEL]   16:50:02 Normalizing text inputs. Computed Sentiment vector mapping index: +0.742</div>
+              <div>[CLEANER_SYS] 16:50:02 Matrix dimensions confirmed [3, 240]. Dataset marked safe for engine routing.</div>
+            </div>
+          </div>
+          <div className="mt-4 p-3 bg-cyan-950/40 rounded border border-cyan-900 text-[11px] text-cyan-400">
+            <strong>Pipeline Note:</strong> Saving this data layout setup creates a standard telemetry snapshot configuration file. Your algorithmic strategies can target this custom profile layout securely.
           </div>
         </div>
       </div>
@@ -152,122 +185,126 @@ function MetricsDashboardPage() {
 }
 
 /* ==========================================
-   PAGE 2: STRATEGY IDE & LAUNCHPAD (AWS / PROMETHEUS CONFIG STYLE)
+   SUB-PAGE C: PROVISION INSTANCE (AWS / MANIFEST BUILDER)
    ========================================== */
-function StrategyIDEDeployPage({ onDeploy }) {
+function ProvisionInstanceView({ onDeploy }) {
+  const [pipelineName, setPipelineName] = useState('');
+  const [jiraTicket, setJiraTicket] = useState('');
+  const [allocation, setAllocation] = useState('R 100,000');
+  const [thesis, setThesis] = useState('');
   const [code, setCode] = useState(
-`// QUANT_OS Algorithmic Provisioning Script
-// Target Asset Asset Class: Equities / Spot Futures
-// Rules: Buy if exponential moving average crossover occurs with data verification
-
-function initializePipeline(ctx) {
-    const dataSource = ctx.getMarketFeed("JSE:NPN");
-    const structuralData = ctx.getResearchIndex("FICA_COMPLIANT_VALUATION");
-
-    if (dataSource.rsi < 30 && structuralData.intrinsicValue > dataSource.price) {
-        return {
-            action: "BUY",
-            allocationRatio: 0.05, // 5% total available risk cluster
-            executionRiskProfile: "CONSERVATIVE"
-        };
+`// QUANT_OS Auto-Generated Operational Target
+function evaluateExecution(marketData) {
+    if (marketData.cleanedSentiment > 0.70) {
+        return { action: "BUY", targetWeight: 0.10 };
     }
     return null;
 }`
   );
 
-  const [researchData, setResearchData] = useState('');
-  const [dataSource, setDataSource] = useState('JSE-Live-Feed-v2');
-  const [isDeploying, setIsDeploying] = useState(false);
-  const [notification, setNotification] = useState('');
-
-  const handleDeployment = (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (!researchData.trim()) {
-      alert("CRITICAL ERROR: Audit protocol requires verified text summary or research framework before infrastructure execution.");
+    if (!pipelineName || !jiraTicket || !thesis) {
+      alert("CRITICAL REQUIREMENT ERROR: Infrastructure manifests require explicit Pipeline Identity, valid Jira Reference, and Written Research Analysis Framework.");
       return;
     }
-    setIsDeploying(true);
-    setNotification('Compiling investment deployment package...');
     
-    setTimeout(() => {
-      setIsDeploying(false);
-      setNotification('SUCCESS: Deployment engine online. Pipeline active and routing logic to exchange APIs.');
-      onDeploy();
-      setResearchData('');
-    }, 2000);
+    const manifestId = `inv-inst-za-${Math.floor(Math.random() * 9000) + 1000}`;
+    onDeploy({
+      id: manifestId,
+      name: pipelineName,
+      status: "Running",
+      jira: jiraTicket,
+      allocation: allocation,
+      health: "Optimal"
+    });
+
+    alert(`MANIFEST GENERATED SUCCESSFULLY:\nProvisioned ${manifestId} down to live execution cluster. Asset logic initialized.`);
+    setPipelineName('');
+    setJiraTicket('');
+    setThesis('');
   };
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">Provision New Investment Pipeline</h1>
-        <p className="text-xs text-gray-400">Deploy custom algorithmic routing engines down to matching servers. Transactions require code documentation & rationale validation before authorization codes can be issued.</p>
+        <h2 className="text-base font-bold text-white">Deploy Asset Instance Pipeline Manifest</h2>
+        <p className="text-xs text-gray-400">Equivalent to deploying an AWS EC2 instance. This maps research, ticketing data, and code logic into a unified structural order block.</p>
       </div>
 
-      {notification && (
-        <div className={`p-3 text-xs rounded border ${notification.includes('SUCCESS') ? 'bg-emerald-950 border-emerald-800 text-emerald-400' : 'bg-blue-950 border-blue-800 text-blue-400'}`}>
-          {notification}
-        </div>
-      )}
-
-      <form onSubmit={handleDeployment} className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* CODING CORE CONSOLE */}
+      <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">
-          <div className="bg-[#161b22] border border-[#30363d] rounded overflow-hidden">
-            <div className="bg-[#21262d] px-4 py-2 flex items-center justify-between border-b border-[#30363d]">
-              <span className="text-xs font-bold text-gray-300 flex items-center gap-2"><FileCode size={14} className="text-sky-400" /> strategy_execution_logic.js</span>
-              <span className="text-[10px] text-gray-500">ECMAScript Engine Configured</span>
+          <div className="bg-[#111622] border border-[#263147] rounded overflow-hidden">
+            <div className="bg-[#171e2e] px-4 py-2 flex justify-between items-center border-b border-[#263147]">
+              <span className="text-xs font-bold text-gray-300 flex items-center gap-2"><FileCode size={14} className="text-cyan-400" /> manifest_execution_logic.js</span>
             </div>
             <textarea
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              className="w-full h-80 bg-[#0d1117] p-4 text-xs text-emerald-400 font-mono focus:outline-none focus:ring-0 resize-none leading-relaxed"
+              className="w-full h-64 bg-[#0a0e14] p-4 text-xs text-emerald-400 font-mono focus:outline-none resize-none leading-relaxed"
               spellCheck="false"
             />
           </div>
+
+          <div className="bg-[#111622] border border-[#263147] p-4 rounded space-y-3">
+            <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2"><GitPullRequest size={14} className="text-purple-400" /> Corporate Rationale & Research Documentation</h3>
+            <div>
+              <label className="block text-[10px] text-gray-400 mb-1">Exhaustive Risk Thesis Framework</label>
+              <textarea 
+                value={thesis}
+                onChange={(e) => setThesis(e.target.value)}
+                placeholder="Detail core calculations, fair value analysis matrix, macro risk dependencies, and findings validating this transaction allocation..."
+                className="w-full h-24 bg-[#0a0e14] border border-[#263147] rounded p-2 text-xs text-gray-300 focus:outline-none focus:border-cyan-500 font-sans"
+              />
+            </div>
+          </div>
         </div>
 
-        {/* METADATA, AUDIT INPUT, AND COMPLIANCE SPECIFICATIONS */}
         <div className="space-y-4">
-          <div className="bg-[#161b22] border border-[#30363d] p-4 rounded space-y-4">
-            <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2"><Database size={14} className="text-amber-400" /> Environmental Variables</h3>
+          <div className="bg-[#111622] border border-[#263147] p-4 rounded space-y-4">
+            <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2"><ShieldAlert size={14} className="text-amber-500" /> Infrastructure Scope</h3>
             
             <div>
-              <label className="block text-[11px] text-gray-400 mb-1">Target Ingestion API Pipeline</label>
-              <select 
-                value={dataSource}
-                onChange={(e) => setDataSource(e.target.value)}
-                className="w-full bg-[#0d1117] border border-[#30363d] rounded p-2 text-xs text-gray-300 focus:border-emerald-500 focus:outline-none"
-              >
-                <option value="JSE-Live-Feed-v2">JSE-Live-Feed-v2 (10ms Latency)</option>
-                <option value="Binance-WS-Global">Binance-WS-Global (Crypto Spot)</option>
-                <option value="SENS-News-Feed-NLP">SENS-News-Feed-NLP (Text-to-Sentiment)</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-[11px] text-gray-400 mb-1">Audit Protocol: Rationale & Research Paperwork</label>
-              <textarea
-                required
-                value={researchData}
-                onChange={(e) => setResearchData(e.target.value)}
-                placeholder="Paste fundamental tracking data, financial analysis metrics, or macro conditions dictating this asset build profile..."
-                className="w-full h-28 bg-[#0d1117] border border-[#30363d] rounded p-2 text-xs text-gray-300 focus:border-emerald-500 focus:outline-none placeholder-gray-600 font-sans"
+              <label className="block text-[10px] text-gray-400 mb-1">Pipeline Instance Core Name</label>
+              <input 
+                type="text" 
+                value={pipelineName}
+                onChange={(e) => setPipelineName(e.target.value)}
+                placeholder="e.g., JSE-Breakout-Arbitrage"
+                className="w-full bg-[#0a0e14] border border-[#263147] rounded p-2 text-xs text-gray-300 focus:outline-none focus:border-cyan-500"
               />
             </div>
 
-            <div className="bg-[#0d1117] p-3 rounded border border-dashed border-[#30363d] text-[11px] text-gray-400 space-y-2">
-              <span className="text-amber-400 font-bold flex items-center gap-1"><ShieldAlert size={12} /> Audit Engine Preflight Verification:</span>
-              <p>Submitting this payload signs the source deployment code with an execution hash. The transaction cannot be rolled back manually without breaking audit continuity logs.</p>
+            <div>
+              <label className="block text-[10px] text-gray-400 mb-1">Enterprise JIRA Ticket Association ID</label>
+              <input 
+                type="text" 
+                value={jiraTicket}
+                onChange={(e) => setJiraTicket(e.target.value)}
+                placeholder="e.g., FIN-RISK-402"
+                className="w-full bg-[#0a0e14] border border-[#263147] rounded p-2 text-xs text-gray-300 focus:outline-none focus:border-cyan-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[10px] text-gray-400 mb-1">Maximum Capital Drawdown Limit (Load Capacity)</label>
+              <select 
+                value={allocation}
+                onChange={(e) => setAllocation(e.target.value)}
+                className="w-full bg-[#0a0e14] border border-[#263147] rounded p-2 text-xs text-gray-300 focus:outline-none"
+              >
+                <option value="R 100,000">R 100,000 max cluster risk weight</option>
+                <option value="R 250,000">R 250,000 max cluster risk weight</option>
+                <option value="R 500,000">R 500,000 max cluster risk weight</option>
+              </select>
             </div>
 
             <button
               type="submit"
-              disabled={isDeploying}
-              className="w-full bg-emerald-600 hover:bg-emerald-500 text-black font-bold py-2.5 px-4 rounded text-xs transition-colors flex items-center justify-center space-x-2"
+              className="w-full bg-cyan-600 hover:bg-cyan-500 text-black font-bold py-2.5 px-4 rounded text-xs transition-colors flex items-center justify-center space-x-2 cursor-pointer"
             >
-              <Play size={14} fill="currentColor" />
-              <span>{isDeploying ? 'COMPILING CONTAINER...' : 'DEPLOY INVESTMENT INSTANCE'}</span>
+              <Play size={12} fill="currentColor" />
+              <span>LAUNCH PROVISIONING ACTION</span>
             </button>
           </div>
         </div>
@@ -277,98 +314,33 @@ function initializePipeline(ctx) {
 }
 
 /* ==========================================
-   PAGE 3: PIPELINE TELEMETRY (PERFORMANCE)
+   SUB-PAGE D: IMMUTABLE LEDGER
    ========================================== */
-function PipelineTelemetryPage() {
-  const instances = [
-    { id: "inv-inst-01", name: "Naspers Breakout Engine", status: "Active", uptime: "14d 2h", codeHash: "0x881f...9b2a", yield: "+R 24,190.00", allocation: "R 200,000" },
-    { id: "inv-inst-02", name: "ZAR/USD Mean Reversion", status: "Active", uptime: "3d 11h", codeHash: "0x321a...44fe", yield: "-R 1,200.50", allocation: "R 500,000" },
-    { id: "inv-inst-03", name: "Capitec Momentum Router", status: "Paused", uptime: "28d 19h", codeHash: "0x992d...11bc", yield: "+R 89,450.12", allocation: "R 350,000" },
-  ];
-
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-bold text-white">Investment Pipeline Instances</h1>
-        <p className="text-xs text-gray-400">Equivalent to your AWS EC2 console instances. Monitor active operational nodes, health status, and live returns profile mapping.</p>
-      </div>
-
-      <div className="bg-[#161b22] border border-[#30363d] rounded overflow-hidden">
-        <div className="p-4 border-b border-[#30363d] flex items-center bg-[#21262d]">
-          <span className="text-xs font-bold text-gray-300">Active Yield Clusters</span>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr className="border-b border-[#30363d] bg-[#161b22] text-gray-400">
-                <th className="p-4 font-semibold">Instance ID</th>
-                <th className="p-4 font-semibold">Pipeline Name</th>
-                <th className="p-4 font-semibold">Status</th>
-                <th className="p-4 font-semibold">Uptime Stack</th>
-                <th className="p-4 font-semibold">Code Signature Hash</th>
-                <th className="p-4 font-semibold">Committed Load</th>
-                <th className="p-4 font-semibold text-right">Net Real-time Yield</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#30363d]">
-              {instances.map((inst, idx) => (
-                <tr key={idx} className="hover:bg-[#21262d]/50">
-                  <td className="p-4 text-sky-400 font-mono font-bold">{inst.id}</td>
-                  <td className="p-4 font-medium text-white">{inst.name}</td>
-                  <td className="p-4">
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${inst.status === 'Active' ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' : 'bg-gray-800 text-gray-400'}`}>
-                      {inst.status}
-                    </span>
-                  </td>
-                  <td className="p-4 text-gray-400">{inst.uptime}</td>
-                  <td className="p-4 text-gray-500 font-mono">{inst.codeHash}</td>
-                  <td className="p-4 text-gray-300">{inst.allocation}</td>
-                  <td className={`p-4 text-right font-bold ${inst.yield.startsWith('+') ? 'text-emerald-400' : 'text-rose-400'}`}>
-                    {inst.yield}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ==========================================
-   PAGE 4: IMMUTABLE AUDIT LEDGER
-   ========================================== */
-function ImmutableLedgerPage() {
+function ImmutableLedgerView() {
   const auditLogs = [
-    { timestamp: "2026-05-18 14:22:10", actor: "API_GATEWAY_USER_01", action: "PIPELINE_MUTATION", details: "Deployed version hash 0x881f...9b2a to production node allocation cluster.", meta: "Research: Attached Q2 Macro Analysis Pack." },
-    { timestamp: "2026-05-18 10:15:43", actor: "SYSTEM_DAEMON", action: "AUTOMATED_LIMIT_HEALTHCHECK", details: "Instance inv-inst-02 triggered variance risk parameters. Rebalanced capital risk.", meta: "Telemetry Input: Volatility Index spike past 22.4." },
-    { timestamp: "2026-05-17 09:00:00", actor: "API_GATEWAY_USER_01", action: "CLUSTER_INITIALIZATION", details: "Provisioned primary engine ledger base node with balance allocation seed R 1,482,900.", meta: "System Seed Authorization." }
+    { id: "LOG-992A", ticket: "FIN-RISK-402", action: "INSTANCE_PROVISIONED", operator: "usr-amahle-883", text: "Successfully injected asset container inv-inst-01. Verification code signature logged." },
+    { id: "LOG-991B", ticket: "SYSTEM_MONITOR", action: "ANOMALY_ALARM_AUTO_TRIP", operator: "daemon-risk-00", text: "Telemetry watcher detected input latency spike on JSE data router. Auto-throttled strategy throughput limits safely." }
   ];
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">System Security & Compliance Audit Logs</h1>
-        <p className="text-xs text-gray-400">Cryptographically signed verification chain monitoring code modifications, text documentation packages, and actual execution triggers for structural risk management.</p>
+        <h2 className="text-base font-bold text-white">Sovereign Compliance Vault Logs</h2>
+        <p className="text-xs text-gray-400">Cryptographically locked system audit events tracking live operational assets.</p>
       </div>
 
       <div className="space-y-3">
-        {auditLogs.map((log, idx) => (
-          <div key={idx} className="bg-[#161b22] border border-[#30363d] rounded p-4 font-mono text-xs space-y-2">
-            <div className="flex flex-col sm:flex-row sm:justify-between text-gray-400 border-b border-[#30363d] pb-2 gap-1">
+        {auditLogs.map((log, i) => (
+          <div key={i} className="bg-[#111622] border border-[#263147] p-4 rounded text-xs space-y-2">
+            <div className="flex justify-between items-center border-b border-[#263147] pb-2 text-[10px]">
               <div className="flex items-center space-x-2">
-                <span className="text-emerald-400 font-bold bg-[#0d1117] px-2 py-0.5 rounded border border-[#30363d]">{log.action}</span>
-                <span className="text-gray-500">by {log.actor}</span>
+                <span className="text-cyan-400 font-bold bg-[#0a0e14] px-2 py-0.5 rounded border border-[#232d3f]">{log.action}</span>
+                <span className="text-gray-500">Track: {log.id}</span>
               </div>
-              <span className="text-gray-500 text-[11px]">{log.timestamp}</span>
+              <span className="text-gray-500">Ref Ticket: <strong className="text-gray-400 font-mono">{log.ticket}</strong></span>
             </div>
-            <div className="text-gray-200 pt-1">
-              <span className="text-gray-500 font-sans">Execution Trace:</span> {log.details}
-            </div>
-            <div className="text-[11px] text-amber-500/90 bg-[#0d1117] p-2 rounded border border-[#30363d]/60">
-              <span className="text-gray-500 font-sans">Verified Rationale Payload:</span> {log.meta}
-            </div>
+            <p className="text-gray-300 font-sans"><strong className="text-gray-500 font-mono text-xs">Trace Summary:</strong> {log.text}</p>
+            <div className="text-[10px] text-gray-500">Verified Operator Signature ID: <span className="text-amber-500">{log.operator}</span></div>
           </div>
         ))}
       </div>
