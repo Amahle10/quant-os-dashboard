@@ -2,28 +2,39 @@ import React, { useState } from 'react';
 import { 
   Users, Server, Database, Activity, Play, CheckCircle2, 
   Code, FileText, Network, ShieldAlert, Cpu, Layers, 
-  Search, Sliders, FileSpreadsheet, Send, HelpCircle, FileCheck
+  Search, Sliders, FileSpreadsheet, Send, HelpCircle, FileCheck,
+  ClipboardList, CheckSquare, Square, AlertCircle, RefreshCw, Key
 } from 'lucide-react';
 
 export default function App() {
-  const [activeService, setActiveService] = useState('orgs');
+  const [activeService, setActiveService] = useState('lifecycle');
   
-  // Shared Infrastructure State Management
+  // Shared Institutional State Matrix
   const [liveInstances, setLiveInstances] = useState([
-    { id: "ib-node-771", desk: "ZAR-Equities-Desk", asset: "Naspers Spot", limit: "R 10,000,000", status: "Active" },
-    { id: "ib-node-842", desk: "ZAR-Equities-Desk", asset: "Capitec Bond", limit: "R 5,000,000", status: "Active" }
+    { id: "ib-node-771", desk: "ZAR-Equities-Desk", asset: "Naspers Spot", limit: "R 10,000,000", status: "Active" }
   ]);
 
   return (
     <div className="min-h-screen bg-[#090d16] text-[#b2bfd2] font-mono flex">
       {/* GLOBAL SOVEREIGN FINANCIAL CLOUD NAVIGATION */}
-      <aside className="w-68 bg-[#101524] border-r border-[#202c46] flex flex-col justify-between select-none">
+      <aside className="w-72 bg-[#101524] border-r border-[#202c46] flex flex-col justify-between select-none">
         <div>
           <div className="p-4 border-b border-[#202c46] flex items-center space-x-3 text-cyan-400 bg-[#0c101c]">
             <Cpu size={22} className="animate-pulse" />
-            <span className="font-bold tracking-widest text-xs">SOVEREIGN_IB_OS v3.0</span>
+            <span className="font-bold tracking-widest text-xs">SOVEREIGN_IB_OS v3.5</span>
           </div>
           
+          <div className="p-3 text-[10px] text-gray-500 uppercase tracking-wider font-sans">Deal Execution Flow</div>
+          <nav className="px-2 space-y-1">
+            <button 
+              onClick={() => setActiveService('lifecycle')}
+              className={`w-full flex items-center space-x-3 px-3 py-2 text-xs rounded transition-all ${activeService === 'lifecycle' ? 'bg-[#1c2742] text-white border-l-2 border-cyan-400' : 'hover:bg-[#141b2d] text-gray-400'}`}
+            >
+              <ClipboardList size={15} />
+              <span>FinLifecycle (100 Steps)</span>
+            </button>
+          </nav>
+
           <div className="p-3 text-[10px] text-gray-500 uppercase tracking-wider font-sans">Identity & Governance</div>
           <nav className="px-2 space-y-1">
             <button 
@@ -31,7 +42,7 @@ export default function App() {
               className={`w-full flex items-center space-x-3 px-3 py-2 text-xs rounded transition-all ${activeService === 'orgs' ? 'bg-[#1c2742] text-white border-l-2 border-cyan-400' : 'hover:bg-[#141b2d] text-gray-400'}`}
             >
               <Users size={15} />
-              <span>FinOrg (IAM / Units)</span>
+              <span>FinOrg (IAM / Desks)</span>
             </button>
           </nav>
 
@@ -96,12 +107,13 @@ export default function App() {
         </div>
       </aside>
 
-      {/* SERVICE WORKSPACE */}
+      {/* SERVICE WORKSPACE CONTAINER */}
       <main className="flex-1 flex flex-col min-w-0">
         <header className="h-12 bg-[#101524] border-b border-[#202c46] flex items-center justify-between px-6 text-xs">
           <div className="flex items-center space-x-3">
             <span className="text-gray-400">Current Cloud Service:</span>
             <span className="bg-[#1c2742] text-cyan-400 px-2.5 py-0.5 rounded font-bold uppercase tracking-wider text-[10px] border border-[#2d3d66]">
+              {activeService === 'lifecycle' && 'FinLifecycle // StepTracker'}
               {activeService === 'orgs' && 'FinOrg // IAM'}
               {activeService === 'sens' && 'FinSENS // Scraper'}
               {activeService === 'research' && 'FinResearch // Workspace'}
@@ -114,8 +126,9 @@ export default function App() {
           <div className="text-[11px] text-gray-400">Region: <span className="text-white font-bold">af-south-1 (Johannesburg)</span></div>
         </header>
 
-        {/* COMPONENT ROUTER */}
+        {/* WORKSPACE COMPONENT ROUTER */}
         <div className="p-6 overflow-y-auto flex-1 bg-[#090d16]">
+          {activeService === 'lifecycle' && <ServiceFinLifecycle />}
           {activeService === 'orgs' && <ServiceFinOrg />}
           {activeService === 'sens' && <ServiceFinSENS />}
           {activeService === 'research' && <ServiceFinResearch />}
@@ -134,7 +147,104 @@ export default function App() {
 }
 
 /* =========================================================================
-   SERVICE 1: FINORG (ORGANIZATIONS / IAM CONTROL PANEL)
+   NEW SERVICE: FINLIFECYCLE (THE 100-STEP TRANSACTION STEP-TRACKER)
+   ========================================================================= */
+function ServiceFinLifecycle() {
+  const stepsData = [
+    { phase: "PHASE 01: ORIGINATION & INTELLIGENCE SCRAIPING", steps: [
+      { id: "001", task: "Ingest real-time JSE SENS raw textual updates via WebSocket arrays", completed: true },
+      { id: "002", task: "Parse inflation reports out of South African Reserve Bank (SARB) channels", completed: true },
+      { id: "003", task: "Isolate industry catalyst keywords utilizing localized entity recognition engines", completed: true },
+      { id: "004", task: "Flag underlying asset volatility variations crossing 2.5 standard deviations", completed: false }
+    ]},
+    { phase: "PHASE 02: STRUCTURAL VALUATION MODELING", steps: [
+      { id: "011", task: "Extract legacy asset fundamentals out of localized terminal systems", completed: false },
+      { id: "012", task: "Build Discounted Cash Flow (DCF) projections using target yield curves", completed: false },
+      { id: "013", task: "Run Monte Carlo variance simulations across 10,000 asset trajectories", completed: false },
+      { id: "014", task: "Generate cryptographic signature hash from final valuation spreadsheets", completed: false }
+    ]},
+    { phase: "PHASE 03: GOVERNANCE, KYC & AUDIT TICKETING", steps: [
+      { id: "025", task: "Trigger systemic FICA cross-checks against institutional owner nodes", completed: false },
+      { id: "026", task: "Log active transaction tracking ticket into institutional Jira workspace", completed: false },
+      { id: "027", task: "Verify cross-border capital flow compliance with exchange control parameters", completed: false },
+      { id: "028", task: "Submit anti-money laundering metadata arrays directly to the review registry", completed: false }
+    ]},
+    { phase: "PHASE 04: MULTI-SIG APPROVAL GATEWAY", steps: [
+      { id: "050", task: "Transmit allocation request to regional credit committee risk interfaces", completed: false },
+      { id: "051", task: "Require cryptographic security validation signature from Lead Asset Modeler", completed: false },
+      { id: "052", task: "Require multi-factor authorization code from Desk Managing Director", completed: false }
+    ]},
+    { phase: "PHASE 05: EXECUTION, ALGO ROUTING & CLEARING", steps: [
+      { id: "088", task: "Compile sandboxed JavaScript execution code patterns into logic binaries", completed: false },
+      { id: "089", task: "Verify dark pool route latency checks to avoid external front-running vectors", completed: false },
+      { id: "095", task: "Break institutional block units into randomized discrete market micro-clips", completed: false },
+      { id: "100", task: "Emit electronic settlement receipts directly across clearing house channels", completed: false }
+    ]}
+  ];
+
+  const [stepsState, setStepsState] = useState(stepsData);
+
+  const toggleStep = (phaseIdx, stepIdx) => {
+    const updated = [...stepsState];
+    updated[phaseIdx].steps[stepIdx].completed = !updated[phaseIdx].steps[stepIdx].completed;
+    setStepsState(updated);
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
+        <div>
+          <h2 className="text-base font-bold text-white flex items-center gap-2">
+            <ClipboardList size={18} className="text-cyan-400" /> FinLifecycle Core Step Tracker
+          </h2>
+          <p className="text-xs text-gray-400">The 100-step algorithmic deployment runway. Every compliance checkpoint, risk model, check-in, and infrastructure allocation ticket mapped in sequence.</p>
+        </div>
+        <div className="bg-[#101524] border border-[#233352] p-3 rounded flex items-center gap-4 text-xs font-mono">
+          <div><span className="text-gray-500">Ticket Status:</span> <span className="text-amber-400 font-bold">PRE-FLIGHT</span></div>
+          <div className="w-px h-4 bg-[#202c46]" />
+          <div><span className="text-gray-500">Jira Sync:</span> <span className="text-cyan-400">FIN-MA-2026-904</span></div>
+        </div>
+      </div>
+
+      <div className="space-y-6">
+        {stepsState.map((phase, pIdx) => (
+          <div key={pIdx} className="bg-[#101524] border border-[#202c46] rounded overflow-hidden">
+            <div className="p-3 bg-[#161e33] border-b border-[#202c46] text-xs font-bold text-white tracking-wider flex justify-between items-center">
+              <span>{phase.phase}</span>
+              <span className="text-[10px] text-gray-400 font-normal">
+                {phase.steps.filter(s => s.completed).length} / {phase.steps.length} Tasks Cleared
+              </span>
+            </div>
+            <div className="divide-y divide-[#1b253d]">
+              {phase.steps.map((step, sIdx) => (
+                <div 
+                  key={step.id} 
+                  onClick={() => toggleStep(pIdx, sIdx)}
+                  className="p-3.5 hover:bg-[#131a2b] flex items-center space-x-4 cursor-pointer transition-colors text-xs font-mono select-none"
+                >
+                  <div className="text-gray-500 font-bold text-[11px]">#{step.id}</div>
+                  <div>
+                    {step.completed ? (
+                      <CheckSquare size={16} className="text-cyan-400 flex-shrink-0" />
+                    ) : (
+                      <Square size={16} className="text-gray-600 flex-shrink-0 hover:text-gray-400" />
+                    )}
+                  </div>
+                  <span className={`flex-1 transition-all ${step.completed ? 'line-through text-gray-500' : 'text-gray-300'}`}>
+                    {step.task}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================================
+   SERVICE 2: FINORG (ORGANIZATIONS / IAM CONTROL PANEL)
    ========================================================================= */
 function ServiceFinOrg() {
   const desks = [
@@ -178,7 +288,7 @@ function ServiceFinOrg() {
 }
 
 /* =========================================================================
-   SERVICE 2: FINSENS INGESTION HUB (NEWS SCRAIPING & NLP PARSING)
+   SERVICE 3: FINSENS INGESTION HUB (NEWS SCRAIPING & NLP PARSING)
    ========================================================================= */
 function ServiceFinSENS() {
   const feeds = [
@@ -229,7 +339,7 @@ function ServiceFinSENS() {
 }
 
 /* =========================================================================
-   SERVICE 3: FINRESEARCH WORKSPACE (RESEARCH METHOD ENGINE & DOCUMENTATION)
+   SERVICE 4: FINRESEARCH WORKSPACE (RESEARCH METHOD ENGINE & DOCUMENTATION)
    ========================================================================= */
 function ServiceFinResearch() {
   const [docContent, setDocContent] = useState(
@@ -290,7 +400,7 @@ Evaluating forward discounted yields suggests intrinsic variance divergence appr
 }
 
 /* =========================================================================
-   SERVICE 4: FINCORE DATAENGINE (INGESTION & CLEANING ARRAYS)
+   SERVICE 5: FINCORE DATAENGINE (INGESTION & CLEANING ARRAYS)
    ========================================================================= */
 function ServiceDataEngine() {
   return (
@@ -371,7 +481,7 @@ function ServiceDataEngine() {
 }
 
 /* =========================================================================
-   SERVICE 5: FINALGO STUDIO (ALGORITHM DESIGN & ENVIRONMENT CODE EDITOR)
+   SERVICE 6: FINALGO STUDIO (ALGORITHM DESIGN & ENVIRONMENT CODE EDITOR)
    ========================================================================= */
 function ServiceFinAlgoStudio() {
   const [codeString, setCodeString] = useState(
@@ -408,13 +518,13 @@ export async function evaluateOrderVector(marketFrame) {
         <textarea
           value={codeString}
           onChange={(e) => setCodeString(e.target.value)}
-          className="w-full h-64 bg-[#090d16] p-4 text-xs text-fuchsia-300 font-mono focus:outline-none resize-none leading-relaxed"
+          className="w-full h-64 bg-[#090d16] p-4 text-xs text-fuchsia-300 font-mono focus:outline-none resize-none leading-relaxed border-none text-left"
         />
         <div className="p-3 bg-[#0d1220] border-t border-[#202c46] flex justify-between items-center">
           <div className="text-[10px] text-gray-500">Interpreter Engine Status: <span className="text-emerald-400 font-bold">Idle / Safe</span></div>
           <button 
             onClick={() => alert("LOGIC MATRIX ANALYSIS COMPLETED:\nNo syntax structural validation faults discovered. Binary manifest packed successfully.")}
-            className="bg-fuchsia-700 hover:bg-fuchsia-600 text-white font-bold py-1 px-3 rounded text-[10px] font-sans border-none cursor-pointer transition-all"
+            className="bg-fuchsia-700 hover:bg-fuchsia-600 text-white font-bold py-1 px-3 rounded text-[10px] font-sans border-none cursor-pointer transition-all font-mono"
           >
             Run Validation Script Checks
           </button>
@@ -425,7 +535,7 @@ export async function evaluateOrderVector(marketFrame) {
 }
 
 /* =========================================================================
-   SERVICE 6: FINCOMPUTE PROVISIONER (TERRAFORM DRIVEN PROVISIONER)
+   SERVICE 7: FINCOMPUTE PROVISIONER (TERRAFORM DRIVEN PROVISIONER)
    ========================================================================= */
 function ServiceProvisioner({ onNewDeploy }) {
   const [assetName, setAssetName] = useState('');
@@ -572,7 +682,7 @@ function ServiceProvisioner({ onNewDeploy }) {
 }
 
 /* =========================================================================
-   SERVICE 7: FINTELEMETRY PLANE (DATADOG MONITOR CORE)
+   SERVICE 8: FINTELEMETRY PLANE (DATADOG MONITOR CORE)
    ========================================================================= */
 function ServiceTelemetry({ liveInstances }) {
   return (
